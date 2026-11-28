@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScamCheck - private scam checker</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#141824;--mut:#5b6478;--line:#dde2ee;--acc:#2b59ff;--bad:#d62839;--warn:#e08a00;--ok:#1a9b5a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1118;--card:#171b26;--ink:#eef1f8;--mut:#9aa4ba;--line:#2a3144}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1{margin:0}.sub{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:10px;padding:10px;background:transparent;color:var(--ink);font:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;color:#fff}
+.likely_scam{background:var(--bad)}.suspicious{background:var(--warn)}.probably_ok{background:var(--ok)}
+.src{font-size:13px;color:var(--mut)}.err{color:var(--bad)}
+ul{padding-left:20px}
+</style>
+</head>
+<body><main>
+<h1>ScamCheck</h1>
+<p class="sub">Paste a suspicious text or email. It is analysed <b>on your device</b> when your browser supports Gemini Nano, and only falls back to the cloud when it can't.</p>
+<div class="card">
+  <label for="msg"><b>The message</b></label>
+  <textarea id="msg" placeholder="e.g. Your parcel is held. Pay a 1.99 fee at http://pa-ckage-track.top within 24h"></textarea>
+  <p><button id="go">Check this message</button> <button id="demo" style="background:transparent;color:var(--acc);border:1px solid var(--acc)">Use example</button></p>
+  <p class="sub" style="font-size:13px">Don't paste passwords or codes. ScamCheck gives guidance, not a guarantee.</p>
+</div>
+<div id="out" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</main></body>
+</html>

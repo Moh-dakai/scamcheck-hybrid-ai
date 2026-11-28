@@ -1,0 +1,16 @@
+{
+  "name": "scamcheck-hybrid-ai",
+  "version": "1.0.0",
+  "description": "Private scam-message checker using Firebase AI Logic hybrid inference (on-device Gemini Nano with cloud fallback)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "vite": "^8.4.0"
+  }
+}
