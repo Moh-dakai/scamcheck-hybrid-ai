@@ -40,7 +40,7 @@ const SYSTEM = 'You help ordinary people spot scams in messages (SMS, email, cha
 export const model = getGenerativeModel(ai, {
   mode: InferenceMode.PREFER_ON_DEVICE,
   inCloudParams: {
-    model: 'gemini-2.5-flash-lite',
+    model: 'gemini-3.5-flash-lite',
     systemInstruction: SYSTEM,
     generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2 },
   },

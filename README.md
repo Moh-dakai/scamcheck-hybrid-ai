@@ -1,7 +1,7 @@
 # ScamCheck - hybrid on-device/cloud scam checker (Firebase AI Logic, #BuildHybridAI)
 
 **Platform:** Web (Chrome). **Live:** https://scamcheck-hybrid-6904.web.app **Problem:** people get scam texts and emails and have nobody to ask; pasting them into a cloud chatbot leaks private messages.
-**Solution:** paste the message and get a verdict (likely scam / suspicious / probably OK), the exact red flags, and safe next steps. It runs **on-device with Gemini Nano** when Chrome supports it, and **falls back to the cloud (Gemini Flash-Lite)** when it doesn't. The UI tells the user which engine answered.
+**Solution:** paste the message and get a verdict (likely scam / suspicious / probably OK), the exact red flags, and safe next steps. It runs **on-device with Gemini Nano** when Chrome supports it, and **falls back to the cloud (Gemini 3.5 Flash-Lite)** when it doesn't. The UI tells the user which engine answered.
 
 ## How it uses Firebase AI Logic (see `src/ai.js`)
 - `getAI(app, { backend: new GoogleAIBackend() })` + `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams, onDeviceParams })`
