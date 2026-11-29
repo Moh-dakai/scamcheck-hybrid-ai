@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, Schema } from 'firebase/ai';
 
 const env = import.meta.env;
@@ -13,7 +13,8 @@ const app = initializeApp({
 // Firebase AI Logic requires App Check. Debug tokens are accepted for this competition.
 if (env.VITE_APPCHECK_DEBUG_TOKEN) self.FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN === 'true' ? true : env.VITE_APPCHECK_DEBUG_TOKEN;
 initializeAppCheck(app, {
-  provider: new ReCaptchaV3Provider(env.VITE_RECAPTCHA_SITE_KEY || 'debug-placeholder'),
+  // reCAPTCHA v3 is deprecated for new App Check apps; Enterprise (free tier) is required.
+  provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY || 'debug-placeholder'),
   isTokenAutoRefreshEnabled: true,
 });
 
