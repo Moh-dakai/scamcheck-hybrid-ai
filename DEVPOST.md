@@ -8,7 +8,7 @@
 
 **Repo:** https://github.com/Moh-dakai/scamcheck-hybrid-ai (MIT license)
 **Live app:** https://scamcheck-hybrid-6904.web.app (free, no login)
-**Demo video:** <paste your YouTube link>
+**Demo video:** https://youtu.be/5qUgCA8e8Rs
 
 **Built with:** firebase-ai-logic, gemini-nano, gemini, firebase-app-check, recaptcha-enterprise, firebase-hosting, chrome-prompt-api, javascript, vite
 
