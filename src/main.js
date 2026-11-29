@@ -8,6 +8,22 @@ const SRC = {
   in_cloud: 'Analysed in the cloud (on-device model not available here).',
 };
 
+// Tell the user up front where their text will be processed (Chrome built-in Prompt API).
+async function showEngineStatus() {
+  const el = $('#engine');
+  let a = 'unavailable';
+  try { if ('LanguageModel' in self) a = await self.LanguageModel.availability(); } catch { /* treat as unavailable */ }
+  const msg = {
+    available: ['🔒 On-device AI ready. Messages are checked privately in this browser.', 'ok'],
+    downloadable: ['⬇️ On-device AI can be downloaded by Chrome. Until then, checks use the cloud.', 'warn'],
+    downloading: ['⬇️ Chrome is downloading the on-device model. Checks use the cloud meanwhile.', 'warn'],
+    unavailable: ['☁️ This device can\'t run on-device AI, so checks use the secure cloud fallback.', 'warn'],
+  }[a] || ['☁️ Checks use the cloud fallback.', 'warn'];
+  el.textContent = msg[0];
+  el.className = 'engine ' + msg[1];
+}
+showEngineStatus();
+
 $('#demo').onclick = () => {
   $('#msg').value = 'USPS: Your parcel is on hold due to an unpaid 1.99 fee. Confirm your address and pay within 24h: http://usps-redelivery-track.top/pay';
 };

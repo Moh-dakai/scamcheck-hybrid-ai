@@ -18,11 +18,14 @@ button:disabled{opacity:.5}
 .likely_scam{background:var(--bad)}.suspicious{background:var(--warn)}.probably_ok{background:var(--ok)}
 .src{font-size:13px;color:var(--mut)}.err{color:var(--bad)}
 ul{padding-left:20px}
+.engine{display:inline-block;padding:6px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;margin:4px 0 0}
+.engine.ok{border-color:var(--ok);color:var(--ok)}.engine.warn{border-color:var(--warn);color:var(--warn)}
 </style>
 </head>
 <body><main>
 <h1>ScamCheck</h1>
 <p class="sub">Paste a suspicious text or email. It is analysed <b>on your device</b> when your browser supports Gemini Nano, and only falls back to the cloud when it can't.</p>
+<p id="engine" class="engine" role="status">Checking on-device AI…</p>
 <div class="card">
   <label for="msg"><b>The message</b></label>
   <textarea id="msg" placeholder="e.g. Your parcel is held. Pay a 1.99 fee at http://pa-ckage-track.top within 24h"></textarea>
