@@ -51,4 +51,4 @@ Hybrid inference changes product design, not just plumbing. Users deserve to kno
 An Android build with Gemini Nano via the same SDK; a Chrome extension (right-click → Check this message); Remote Config to tune prompts and thresholds without redeploying.
 
 ### Honest limitations
-Guidance, not a guarantee. New scam styles can be missed, and the small on-device model is less accurate than the cloud model. The on-device path is implemented through the SDK but was not demonstrated on our own hardware (below Chrome's requirements). The demo video uses a text-to-speech voice. Built with AI coding assistance (Claude Code).
+Guidance, not a guarantee. New scam styles can be missed, and the small on-device model is less accurate than the cloud model. The on-device path is implemented through the SDK but was not demonstrated on our own hardware (below Chrome's requirements). The demo video uses a text-to-speech voice.
