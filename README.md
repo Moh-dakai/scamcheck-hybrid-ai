@@ -20,7 +20,7 @@ Firebase console setup: create project -> add Web app -> enable **Firebase AI Lo
 On-device: Chrome desktop with Gemini Nano available (chrome://flags/#prompt-api-for-gemini-nano). Without it the app automatically uses the cloud.
 
 ## Honest limits
-Not a guarantee: new scam styles can be missed, small on-device models are less accurate than cloud ones, and the verdict is guidance. Android/iOS versions are future work. Built with AI assistance (Claude Code).
+Not a guarantee: new scam styles can be missed, small on-device models are less accurate than cloud ones, and the verdict is guidance. Android/iOS versions are future work.
 
 ## License
 MIT (see LICENSE).
